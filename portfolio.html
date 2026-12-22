@@ -26,12 +26,42 @@ body{background:var(--bg);color:var(--ink)}.nav{background:#111D30;border-color:
 .confirm{background:#223951;border-left-color:#83D8EB;color:#DDEAF5}
 .confirm strong{color:#B0ECF5}
 :focus-visible{outline:3px solid #A4ECF6;outline-offset:3px}
+
+/* Project showcase panel */
+.dialog{width:min(1100px,calc(100% - 32px));max-width:1100px;max-height:92vh;padding:0;overflow:auto;background:#17263B;color:#F5F8FC;border:1px solid #435A75;border-radius:14px;box-shadow:0 35px 110px #000a}
+.detail-top{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid #334963}
+.detail-label{font-size:11px;letter-spacing:.15em;font-weight:700;color:#95BDCE}
+.dialog .close{float:none;background:transparent;color:#DFEAF3;border:1px solid #526B83;padding:8px 12px;border-radius:7px;font-size:13px;width:auto;height:auto;display:flex;gap:8px;align-items:center}
+.dialog .close:hover{background:#2B435B}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:0;align-items:start}
+.detail-visual{background:#0D1929;padding:26px;min-width:0;align-self:stretch}
+.main-image{min-height:350px;height:min(54vh,510px);display:flex;align-items:center;justify-content:center;border-radius:9px;overflow:hidden;background:#121F30}
+.main-image>img{display:block;width:100%;height:100%;object-fit:contain}
+.image-placeholder{font-size:14px;color:#A7B8C8;text-align:center;padding:30px}
+.gallery{display:flex;gap:10px;overflow-x:auto;padding:14px 0 4px;margin:0}
+.thumb{width:93px;height:75px;flex:0 0 auto;padding:3px;background:#172940;border:2px solid transparent;border-radius:7px;cursor:pointer}
+.thumb.chosen,.thumb:hover{border-color:#83D8EB}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.detail-copy{padding:42px 36px 38px}
+.detail-copy .kicker{font-size:11px;letter-spacing:.12em;color:#83D8EB}
+.detail-copy h2{font-size:clamp(27px,3vw,38px);line-height:1.12;margin:15px 0 22px;letter-spacing:-.035em}
+.detail-copy .detail-desc{font-size:15px;color:#C5D3E2;line-height:1.65}
+.detail-rule{height:1px;background:#40536A;margin:27px 0 24px}
+.detail-copy h3{font-size:15px;letter-spacing:.02em;margin:0 0 15px}
+.detail-copy ul{padding-left:19px;margin:0}
+.detail-copy li{color:#CAD6E3;font-size:14px;margin:0 0 13px;line-height:1.55}
+@media(max-width:780px){.dialog{width:calc(100% - 18px)}.detail-layout{grid-template-columns:1fr}.detail-top{padding:13px 18px}.detail-visual{padding:14px}.main-image{height:290px;min-height:250px}.detail-copy{padding:25px 22px 30px}.thumb{width:80px;height:65px}}
 </style></head><body>
 <header class="nav"><div class="wrap navin"><a class="wordmark" href="index.html">Jake Henderson</a><nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/jake-m-henderson/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="portfolio.html">Portfolio</a></nav></div></header>
 <main><section class="intro"><div class="wrap"><div class="kicker">Mechanical Engineering</div><h1>Project Portfolio</h1><p>Engineering work from my internships, student design teams, coursework, and personal projects. Select a section to see the individual projects, photographs, and design details.</p></div></section>
 <div class="wrap"><div id="categories" class="categories"></div><section id="detail" class="detail" aria-live="polite"><button id="back" class="back" type="button">← All categories</button><div class="kicker" id="detailKicker"></div><h2 id="detailTitle"></h2><p class="subhead" id="detailText"></p><div id="projectgrid" class="projectgrid"></div></section></div></main>
 <footer class="footer"><div class="wrap">Jake Henderson · <a href="mailto:jhenderson7320@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/jake-m-henderson/">LinkedIn</a></div></footer>
-<dialog class="dialog" id="dialog" aria-labelledby="modalTitle"><button type="button" class="close" id="closeModal" aria-label="Close project">Close ×</button><div class="kicker" id="modalType"></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="gallery" id="gallery"></div><h3>Engineering details</h3><ul id="highlights"></ul><div class="confirm" id="question"></div></dialog>
+<dialog class="dialog" id="dialog" aria-labelledby="modalTitle">
+<div class="detail-top"><span class="detail-label">PROJECT SHOWCASE</span><button type="button" class="close" id="closeModal" aria-label="Close project">✕ <span>Close</span></button></div>
+<div class="detail-layout">
+<div class="detail-visual"><div class="main-image" id="mainImage"><span class="image-placeholder">Project imagery coming soon</span></div><div class="gallery" id="gallery" aria-label="Project image gallery"></div></div>
+<div class="detail-copy"><div class="kicker" id="modalType"></div><h2 id="modalTitle"></h2><p class="detail-desc" id="modalDescription"></p><div class="detail-rule"></div><h3>Project highlights</h3><ul id="highlights"></ul></div>
+</div></dialog>
 <script>
 const projects=[
 {id:'sulzer',type:'professional',label:'Professional Experience',title:'Gas Turbine Engineering & Tooling',year:'2025–2026',img:'tool-prototype',gallery:['tool-prototype','tool-metal','tool-slicer','bleed-shaft'],desc:'Two summer internships at Sulzer Turbo Services supporting Pratt & Whitney FT4 gas turbine inspection, repair, overhaul and testing.',points:['Developed custom mechanical tooling concepts using Autodesk Inventor.','Worked on structural analysis related to tooling for more than eight engine components.','Supported rapid prototyping, design reviews and practical repair operations.','Reported tooling-related repair-time improvement of approximately 20%; specific attribution and measurement should be verified before public release.'],question:'Which specific tools in these photographs were designed during Sulzer, and which projects are approved for public display?'},
@@ -62,7 +92,24 @@ groups.forEach(g=>{const btn=document.createElement('button');btn.type='button';
 function openGroup(id){const g=groups.find(x=>x.id===id);if(!g)return;cats.hidden=true;cats.style.display='none';detail.classList.add('active');document.getElementById('detailKicker').textContent=g.number+' / Project category';document.getElementById('detailTitle').textContent=g.title;document.getElementById('detailText').textContent=g.desc;grid.innerHTML='';g.ids.forEach(pid=>{const p=projects.find(x=>x.id===pid);if(!p)return;const card=document.createElement('article');card.className='project';card.innerHTML=(p.img?'<img loading="lazy" src="'+asset(p.img)+'" alt="">':'<div class="fallback" aria-hidden="true">'+(p.symbol||'◻')+'</div>')+'<div class="pbody"><div class="tag">'+p.label+'</div><h3>'+p.title+'</h3><p>'+p.desc+'</p><button type="button" class="more">View details →</button></div>';card.querySelector('button').onclick=()=>openProject(p);grid.appendChild(card)});history.replaceState(null,'','#'+id);detail.scrollIntoView({behavior:'smooth',block:'start'})}
 function allGroups(){detail.classList.remove('active');cats.hidden=false;cats.style.display='grid';history.replaceState(null,'','#work');document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'start'})}
 document.getElementById('back').onclick=allGroups;
-function openProject(p){document.getElementById('modalType').textContent=p.label+(p.year?' · '+p.year:'');document.getElementById('modalTitle').textContent=p.title;document.getElementById('modalDescription').textContent=p.desc;const gallery=document.getElementById('gallery');gallery.replaceChildren();p.gallery.forEach(i=>{const im=document.createElement('img');im.src=asset(i);im.alt='Project photo or CAD image for '+p.title;im.loading='lazy';gallery.appendChild(im)});gallery.style.display=p.gallery.length?'grid':'none';const ul=document.getElementById('highlights');ul.replaceChildren();p.points.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});document.getElementById('question').textContent='Details still to confirm: '+p.question;document.getElementById('dialog').showModal()}
+function openProject(p){
+document.getElementById('modalType').textContent=p.label+(p.year?' · '+p.year:'');
+document.getElementById('modalTitle').textContent=p.title;
+document.getElementById('modalDescription').textContent=p.desc;
+const main=document.getElementById('mainImage'),gallery=document.getElementById('gallery');
+main.replaceChildren();gallery.replaceChildren();
+const images=p.gallery&&p.gallery.length?p.gallery:(p.img?[p.img]:[]);
+if(images.length){
+ const featured=document.createElement('img');featured.src=asset(images[0]);featured.alt='Photo or CAD image for '+p.title;featured.id='featuredProjectImage';main.appendChild(featured);
+ if(images.length>1){images.forEach((name,index)=>{const b=document.createElement('button');b.type='button';b.className='thumb'+(index===0?' chosen':'');b.setAttribute('aria-label','View project image '+(index+1));const im=document.createElement('img');im.src=asset(name);im.alt='';b.appendChild(im);b.onclick=()=>{featured.src=asset(name);gallery.querySelectorAll('.thumb').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen')};gallery.appendChild(b)})}
+}else{const placeholder=document.createElement('div');placeholder.className='image-placeholder';placeholder.textContent='Project images coming soon';main.appendChild(placeholder)}
+gallery.style.display=images.length>1?'flex':'none';
+const ul=document.getElementById('highlights');ul.replaceChildren();
+const notes=p.points.filter(x=>!/(need confirmation|needs confirmation|remain to be confirmed|to be confirmed|opportunity to discuss|could illustrate|need to be confirmed|should be added when available|can be added from|measurement should be verified|specific attribution|where simulation data is available)/i.test(x));
+if(!notes.length){const li=document.createElement('li');li.textContent='More project information will be added as it becomes available.';ul.appendChild(li)}
+else notes.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
+document.getElementById('dialog').showModal();
+}
 document.getElementById('closeModal').onclick=()=>document.getElementById('dialog').close();document.getElementById('dialog').onclick=e=>{if(e.target.id==='dialog')e.target.close()};
 const initial=location.hash.slice(1);if(groups.some(g=>g.id===initial))openGroup(initial);
 </script></body></html>
