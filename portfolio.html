@@ -54,7 +54,7 @@ body{background:var(--bg);color:var(--ink)}.nav{background:#111D30;border-color:
 
 /* Full-width project detail views, rather than popup windows */
 .project-page[hidden]{display:none!important}
-body.project-open .intro,body.project-open #categories,body.project-open #detail{display:none!important}
+body.project-open .intro,body.project-open #categories,body.project-open #detail{display:none!important}body.project-open .footer{display:none}
 body.project-open .project-page{display:block}
 .project-page{min-height:calc(100vh - 145px);padding:38px 0 110px;background:#111D30}
 .project-back{background:transparent;border:1px solid #516981;color:#CDE7F5;border-radius:7px;padding:11px 17px;font-size:14px;font-weight:650}
@@ -78,8 +78,7 @@ body.project-open .project-page{display:block}
 </style></head><body>
 <header class="nav"><div class="wrap navin"><a class="wordmark" href="index.html">Jake Henderson</a><nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/jake-m-henderson/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="portfolio.html">Portfolio</a></nav></div></header>
 <main><section class="intro"><div class="wrap"><div class="kicker">Mechanical Engineering</div><h1>Project Portfolio</h1><p>Engineering work from my internships, student design teams, coursework, and personal projects. Select a section to see the individual projects, photographs, and design details.</p></div></section>
-<div class="wrap"><div id="categories" class="categories"></div><section id="detail" class="detail" aria-live="polite"><button id="back" class="back" type="button">← All categories</button><div class="kicker" id="detailKicker"></div><h2 id="detailTitle"></h2><p class="subhead" id="detailText"></p><div id="projectgrid" class="projectgrid"></div></section></div></main>
-<footer class="footer"><div class="wrap">Jake Henderson · <a href="mailto:jhenderson7320@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/jake-m-henderson/">LinkedIn</a></div></footer>
+<div class="wrap"><div id="categories" class="categories"></div><section id="detail" class="detail" aria-live="polite"><button id="back" class="back" type="button">← All categories</button><div class="kicker" id="detailKicker"></div><h2 id="detailTitle"></h2><p class="subhead" id="detailText"></p><div id="projectgrid" class="projectgrid"></div></section></div>
 <section class="project-page" id="projectPage" hidden aria-labelledby="modalTitle">
   <div class="wrap">
     <button type="button" class="project-back" id="closeModal">← Back to projects</button>
@@ -100,6 +99,9 @@ body.project-open .project-page{display:block}
     </div>
   </div>
 </section>
+</main>
+<footer class="footer"><div class="wrap">Jake Henderson · <a href="mailto:jhenderson7320@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/jake-m-henderson/">LinkedIn</a></div></footer>
+
 <script>
 const projects=[
 {id:'sulzer',type:'professional',label:'Professional Experience',title:'Gas Turbine Engineering & Tooling',year:'2025–2026',img:'tool-prototype',gallery:['tool-prototype','tool-metal','tool-slicer','bleed-shaft'],desc:'Two summer internships at Sulzer Turbo Services supporting Pratt & Whitney FT4 gas turbine inspection, repair, overhaul and testing.',points:['Developed custom mechanical tooling concepts using Autodesk Inventor.','Worked on structural analysis related to tooling for more than eight engine components.','Supported rapid prototyping, design reviews and practical repair operations.','Reported tooling-related repair-time improvement of approximately 20%; specific attribution and measurement should be verified before public release.'],question:'Which specific tools in these photographs were designed during Sulzer, and which projects are approved for public display?'},
@@ -149,7 +151,7 @@ else notes.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul
 projectPage.hidden=false;document.body.classList.add('project-open');
 const category=groups.find(g=>g.ids.includes(p.id));projectPage.dataset.parent=category?category.id:'';
 if(saveHistory)history.pushState({project:p.id},'','#project-'+p.id);
-window.scrollTo({top:0,behavior:'instant'});
+window.scrollTo(0,0);
 }
 function closeProject(saveHistory=true){
 const parent=projectPage.dataset.parent;
