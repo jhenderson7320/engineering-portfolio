@@ -55,7 +55,7 @@ const groups=[
 const app=document.getElementById('app');
 const params=new URLSearchParams(location.search);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const asset=k=>k==='sefte-drop-tower-cad'?'sefte-drop-tower-cad.webp':'assets/'+encodeURIComponent(k)+(k==='rivet-tool-hero'?'.svg':'.webp');
+const asset=k=>k==='sefte-drop-tower-cad'?'sefte-drop-tower-full-view.webp':'assets/'+encodeURIComponent(k)+(k==='rivet-tool-hero'?'.svg':'.webp');
 const projectLink=id=>'portfolio.html?project='+encodeURIComponent(id);
 const categoryLink=id=>'portfolio.html?category='+encodeURIComponent(id);
 function element(name,klass,txt){const el=document.createElement(name);if(klass)el.className=klass;if(txt!==undefined)el.textContent=txt;return el}
